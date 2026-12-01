@@ -15,7 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapr.Workflow" Version="1.18.4" />
+    <PackageReference Include="Dapr.Workflow" Version="1.19.1" />
   </ItemGroup>
 
 </Project>
