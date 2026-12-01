@@ -1,25 +1,19 @@
-# Enterprise Diagnostics - Dapr Workflow with .NET Aspire
+# Enterprise Diagnostics - Dapr Workflow (no Aspire)
 
-A Dapr Workflow application that performs a comprehensive diagnostics scan for the starship USS Enterprise. The workflow uses the fan-out/fan-in pattern to run four parallel system analyses (hull, warp core, security protocols, and weapon systems), generates prioritized recommendations from the combined results, and sends a bridge notification with the final report. Each activity uses the Dapr Conversation API with an Anthropic LLM to generate diagnostic data.
+A Dapr Workflow application that performs a comprehensive diagnostics scan for the starship USS Enterprise. The workflow uses the fan-out/fan-in pattern to run four parallel system analyses (hull, warp core, security protocols, and weapon systems), generates prioritized recommendations from the combined results, and sends a bridge notification with the final report. Each activity returns mocked diagnostic data.
 
 ## Architecture
 
 ### Technology Stack
 
-- **.NET Aspire** - Orchestrates all resources (Valkey, Dapr sidecars, Diagrid Dashboard)
 - **Dapr Workflow** - Durable workflow execution with fan-out/fan-in pattern
-- **Dapr Conversation API** - LLM integration via the Anthropic conversation component
-- **Valkey** - State store for workflow persistence (managed by Aspire as a container)
-- **Diagrid Dev Dashboard** - Visual workflow inspection tool (managed by Aspire as a container)
-- **ServiceDefaults** - Shared Aspire configuration for OpenTelemetry, health checks, and resilience
+- **Redis** - State store for workflow persistence (started by `dapr init`)
 
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/)
 - [Docker](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/docs/installation)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) (version 1.17+)
-- An [Anthropic API key](https://console.anthropic.com/) - set in `EnterpriseDiagnostics.AppHost/Resources/conversation.yaml`
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (`dapr init --runtime-version 1.19.2`)
 
 ## Workflow Diagram
 
@@ -52,23 +46,13 @@ graph TD
 
 ## Running the Application
 
-1. Set your Anthropic API key in `EnterpriseDiagnostics.AppHost/Resources/conversation.yaml`:
-   ```yaml
-   - name: key
-     value: "<your-anthropic-api-key>"
-   ```
+Start the application from this folder (needs `dapr init`, which provides Redis on port 6379 for the state store):
 
-2. Start the application from the solution root:
-   ```shell
-   aspire run
-   ```
+```shell
+dapr run -f .
+```
 
-   This launches the Aspire AppHost, which orchestrates:
-   - A Valkey container for workflow state persistence (port 16379)
-   - The ApiService with a Dapr sidecar
-   - The Diagrid Dev Dashboard container
-
-   The Aspire dashboard opens automatically in the browser, showing all resources and their status.
+This runs the ApiService with a Dapr sidecar, as configured in `dapr.yaml`. It listens on port 5467.
 
 ## API Endpoints
 
@@ -115,12 +99,3 @@ curl -X POST http://localhost:5467/terminate/diag-001
 ```
 
 You can also use the HTTP file at [`EnterpriseDiagnostics.ApiService/EnterpriseDiagnostics.ApiService.http`](EnterpriseDiagnostics.ApiService/EnterpriseDiagnostics.ApiService.http) with the VS Code REST Client extension or JetBrains HTTP Client.
-
-## Inspecting Workflow Execution
-
-The Diagrid Dev Dashboard is managed by Aspire and runs as a container resource. To access it:
-
-1. Open the Aspire dashboard (opens automatically when running `aspire run`)
-2. Find the `diagrid-dashboard` resource in the resource list
-3. Click the endpoint link to open the Diagrid Dev Dashboard
-4. Browse workflow instances, view their status, and inspect execution history

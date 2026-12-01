@@ -11,8 +11,11 @@ string executingPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Loc
     ?? throw new("Where am I?");
 
 var statePassword = builder.AddParameter("cache-password", "state-store-123", secret: true);
+// note: Image tags are pinned to an exact version and are bumped by hand,
+// because Dependabot can't see tags in C# code.
 var state = builder
     .AddValkey("cache", 16379, statePassword)
+    .WithImageTag("9.1.2")
     .WithContainerName("workflow-state")
     .WithDataVolume("workflow-state-data");
 
@@ -47,7 +50,9 @@ var stateComponent = builder.AddYamlFile("dashboard-state", new
     },
 });
 
-builder.AddDiagridDashboard(stateComponent)
+builder.AddDiagridDashboard(
+        stateComponent,
+        launchMode: new ContainerLaunchMode { Version = "0.0.31" })
     .WaitFor(state);
 
 builder.Build().Run();

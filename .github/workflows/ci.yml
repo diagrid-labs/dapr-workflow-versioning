@@ -1,0 +1,55 @@
+# Calls the shared reusable workflows in diagrid-labs/.github (see ci/README.md there).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 1" # Mondays 06:41 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: diagrid-labs/.github/.github/workflows/dotnet-build-test.yml@v1
+    with:
+      # Only the committed V0 state is built. The DiagnosticsWorkflowV2/V3 and AppHost .cs.temp
+      # files are swapped in live during the talk, and the EnterpriseDiagnostics-NoAspire solution
+      # is the finished reference. Those are checked by hand, so CI doesn't build or run them.
+      build-targets: |
+        EnterpriseDiagnostics/EnterpriseDiagnostics.sln
+      # The AppHost smoke test needs Docker and Dapr, so it runs in the smoke job instead.
+      test-projects: |
+        EnterpriseDiagnostics/EnterpriseDiagnostics.Tests/EnterpriseDiagnostics.Tests.csproj
+
+  smoke:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Starts the AppHost through DistributedApplicationTestingBuilder (Valkey, the Dapr sidecar,
+          # the Dev Dashboard container), POSTs /start and polls /status until the workflow completes.
+          - name: apphost-test
+            command: dotnet test --project EnterpriseDiagnostics/EnterpriseDiagnostics.SmokeTests
+            aspire-cli: "13.6.5"
+          # Runs `aspire run` with the pinned Aspire CLI and waits for every resource to be healthy.
+          - name: aspire-run
+            command: .ci-shared/ci/aspire-run-check.sh EnterpriseDiagnostics/EnterpriseDiagnostics.AppHost/EnterpriseDiagnostics.AppHost.csproj 300
+            aspire-cli: "13.6.5"
+    name: smoke (${{ matrix.name }})
+    uses: diagrid-labs/.github/.github/workflows/dapr-smoke.yml@v1
+    with:
+      smoke-command: ${{ matrix.command }}
+      dapr-runtime-version: "1.19.2"
+      aspire-cli-version: ${{ matrix.aspire-cli }}
+
+  notify:
+    needs: [build, smoke]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: diagrid-labs/.github/.github/workflows/notify-scheduled-failure.yml@v1

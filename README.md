@@ -107,11 +107,39 @@ graph LR
 
 Prerequisites:
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) (the `global.json` pins 10.0.400 or a later 10.0 patch)
+- [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see below). The demo uses Aspire 13.x packages, so don't install the 17.x CLI.
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.17+ (for the local Dapr solution)
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (see below, for the local Dapr solution)
 - [Diagrid CLI](https://docs.diagrid.io/) (for the Diagrid solution)
+
+### Dapr runtime 1.19.2
+
+If you have an older Dapr runtime initialized (for example 1.16 from an earlier demo), remove it first:
+
+```shell
+dapr uninstall
+dapr init --runtime-version 1.19.2
+dapr --version
+```
+
+`dapr --version` must show `Runtime version: 1.19.2`.
+
+### Aspire CLI 13.6.5
+
+Install exactly this version (macOS and Linux):
+
+```shell
+curl -fsSL https://aka.ms/aspire/get/install.sh | bash -s -- --version 13.6.5
+```
+
+On Windows (PowerShell):
+
+```powershell
+iex "& { $(irm https://aka.ms/aspire/get/install.ps1) } -Version 13.6.5"
+```
+
+Check it with `aspire --version`, which must show `13.6.5`. If you already have a newer Aspire CLI, run the command above again to replace it.
 
 Run the local Dapr version:
 

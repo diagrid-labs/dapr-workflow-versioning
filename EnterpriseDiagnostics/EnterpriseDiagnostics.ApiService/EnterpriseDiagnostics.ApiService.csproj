@@ -11,7 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapr.Workflow" Version="1.18.4" />
+    <InternalsVisibleTo Include="EnterpriseDiagnostics.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapr.Workflow" Version="1.19.1" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 # Enterprise Diagnostics - Dapr Workflow with .NET Aspire
 
-A Dapr Workflow application that performs a comprehensive diagnostics scan for the starship USS Enterprise. The workflow uses the fan-out/fan-in pattern to run four parallel system analyses (hull, warp core, security protocols, and weapon systems), generates prioritized recommendations from the combined results, and sends a bridge notification with the final report. Each activity uses the Dapr Conversation API with an Anthropic LLM to generate diagnostic data.
+A Dapr Workflow application that performs a comprehensive diagnostics scan for the starship USS Enterprise. The workflow uses the fan-out/fan-in pattern to run four parallel system analyses (hull, warp core, security protocols, and weapon systems), generates prioritized recommendations from the combined results, and sends a bridge notification with the final report. Each activity returns mocked diagnostic data.
 
 ## Architecture
 
@@ -8,7 +8,6 @@ A Dapr Workflow application that performs a comprehensive diagnostics scan for t
 
 - **.NET Aspire** - Orchestrates all resources (Valkey, Dapr sidecars, Diagrid Dashboard)
 - **Dapr Workflow** - Durable workflow execution with fan-out/fan-in pattern
-- **Dapr Conversation API** - LLM integration via the Anthropic conversation component
 - **Valkey** - State store for workflow persistence (managed by Aspire as a container)
 - **Diagrid Dev Dashboard** - Visual workflow inspection tool (managed by Aspire as a container)
 - **ServiceDefaults** - Shared Aspire configuration for OpenTelemetry, health checks, and resilience
@@ -16,10 +15,9 @@ A Dapr Workflow application that performs a comprehensive diagnostics scan for t
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download)
-- [Aspire CLI](https://aspire.dev/get-started/install-cli/)
+- [Aspire CLI](https://aspire.dev/get-started/install-cli/) 13.6.5 (see the [root README](../README.md#aspire-cli-1365))
 - [Docker](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/docs/installation)
-- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) (version 1.17+)
-- An [Anthropic API key](https://console.anthropic.com/) - set in `EnterpriseDiagnostics.AppHost/Resources/conversation.yaml`
+- [Dapr CLI](https://docs.dapr.io/getting-started/install-dapr-cli/) 1.19 with Dapr runtime 1.19.2 (`dapr init --runtime-version 1.19.2`)
 
 ## Workflow Diagram
 
@@ -52,13 +50,7 @@ graph TD
 
 ## Running the Application
 
-1. Set your Anthropic API key in `EnterpriseDiagnostics.AppHost/Resources/conversation.yaml`:
-   ```yaml
-   - name: key
-     value: "<your-anthropic-api-key>"
-   ```
-
-2. Start the application from the solution root:
+1. Start the application from the solution root:
    ```shell
    aspire run
    ```
