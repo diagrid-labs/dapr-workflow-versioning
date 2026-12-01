@@ -266,7 +266,7 @@ scenes:
     moves:
       - action: executeTerminalCommand
         terminalId: app-run
-        command: dotnet add EnterpriseDiagnostics.AppHost/EnterpriseDiagnostics.AppHost.csproj package Diagrid.Aspire.Hosting.Catalyst
+        command: dotnet add EnterpriseDiagnostics.AppHost/EnterpriseDiagnostics.AppHost.csproj package Diagrid.Aspire.Hosting.Catalyst --version 1.0.0
         insertTypingMode: instant
         autoExecute: true
       - action: executeTerminalCommand
