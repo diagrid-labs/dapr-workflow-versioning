@@ -83,7 +83,7 @@ graph LR
     Store --> Sidecar
 ```
 
-- .NET 10 + Aspire CLI orchestrates the ApiService, Dapr sidecar, Valkey state store, and the Diagrid Dev Dashboard
+- .NET 10 + Aspire CLI orchestrates the ApiService, Dapr sidecar, Valkey state store, and the Dapr Dev Dashboard
 - Conversation API (Anthropic) component is available; activities use mocked outputs by default
 - Ships with V0 active and V2/V3 as `.cs.temp` files so the talk can introduce each version step by step
 
@@ -158,6 +158,20 @@ curl -X POST http://localhost:5467/start \
 
 Each solution's own README has the full API surface and run details.
 
+## Inspect the workflows with the Dapr Dev Dashboard
+
+The [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) is a local dev tool that shows the Dapr apps running on your machine. It already runs as a container that the AppHost starts for you (the `diagrid-dashboard` resource), so you don't need to install anything. Open it from the Aspire dashboard's resource list by clicking the endpoint link of `diagrid-dashboard`, then browse the workflow instances, their status and execution history. This applies to the Aspire solution; the no-Aspire solution doesn't start it (see its README).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow overview" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-overview-light.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+  <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+</picture>
+
 ## Tips
 
 - Always version your workflows once you have a system running in production.
@@ -168,6 +182,6 @@ More: [Dapr workflow versioning docs](https://docs.dapr.io/developing-applicatio
 
 ## Resources
 
-- [Diagrid Dev Dashboard](https://docs.diagrid.io/develop/diagrid-dashboard/)
+- [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard)
 - [Dapr University](https://www.diagrid.io/dapr-university)
 - [Diagrid](https://www.diagrid.io/catalyst)

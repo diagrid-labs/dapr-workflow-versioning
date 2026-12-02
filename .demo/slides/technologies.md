@@ -9,7 +9,7 @@ layout: default
 - Valkey (Redis compatible) state store
 - .NET 10
 - Aspire CLI
-- Diagrid Dev Dashboard (for monitoring/debugging)
+- Dapr Dev Dashboard (for monitoring/debugging)
 
 ```mermaid
 graph LR

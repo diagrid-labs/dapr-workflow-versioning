@@ -6,10 +6,10 @@ A Dapr Workflow application that performs a comprehensive diagnostics scan for t
 
 ### Technology Stack
 
-- **.NET Aspire** - Orchestrates all resources (Valkey, Dapr sidecars, Diagrid Dashboard)
+- **.NET Aspire** - Orchestrates all resources (Valkey, Dapr sidecars, Dapr Dev Dashboard)
 - **Dapr Workflow** - Durable workflow execution with fan-out/fan-in pattern
 - **Valkey** - State store for workflow persistence (managed by Aspire as a container)
-- **Diagrid Dev Dashboard** - Visual workflow inspection tool (managed by Aspire as a container)
+- **Dapr Dev Dashboard** - Visual workflow inspection tool (managed by Aspire as a container)
 - **ServiceDefaults** - Shared Aspire configuration for OpenTelemetry, health checks, and resilience
 
 ### Prerequisites
@@ -58,7 +58,7 @@ graph TD
    This launches the Aspire AppHost, which orchestrates:
    - A Valkey container for workflow state persistence (port 16379)
    - The ApiService with a Dapr sidecar
-   - The Diagrid Dev Dashboard container
+   - The Dapr Dev Dashboard container
 
    The Aspire dashboard opens automatically in the browser, showing all resources and their status.
 
@@ -110,9 +110,9 @@ You can also use the HTTP file at [`EnterpriseDiagnostics.ApiService/EnterpriseD
 
 ## Inspecting Workflow Execution
 
-The Diagrid Dev Dashboard is managed by Aspire and runs as a container resource. To access it:
+The Dapr Dev Dashboard is managed by Aspire and runs as a container resource. To access it:
 
 1. Open the Aspire dashboard (opens automatically when running `aspire run`)
 2. Find the `diagrid-dashboard` resource in the resource list
-3. Click the endpoint link to open the Diagrid Dev Dashboard
+3. Click the endpoint link to open the Dapr Dev Dashboard
 4. Browse workflow instances, view their status, and inspect execution history
