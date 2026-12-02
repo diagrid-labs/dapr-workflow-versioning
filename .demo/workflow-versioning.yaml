@@ -110,7 +110,7 @@ scenes:
         insertTypingMode: character-by-character
         insertTypingSpeed: 100
       - action: showInfoMessage
-        message: Open Aspire Dashboard & Diagrid Dev Dashboard
+        message: Open Aspire Dashboard & Dapr Dev Dashboard
   - id: scene-mnr036vl-9amu
     title: Start workflow
     moves:
@@ -120,7 +120,7 @@ scenes:
     title: Check Workflow Dashboard
     moves:
       - action: showInfoMessage
-        message: Check Diagrid Dev Dashboard
+        message: Check Dapr Dev Dashboard
   - id: scene-mnrqasb2-sver
     title: Show AppHost
     moves:
